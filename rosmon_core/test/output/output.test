@@ -1,0 +1,3 @@
+<launch>
+	<test test-name="rosmon_test" pkg="rosmon_core" type="test_output.py"/>
+</launch>

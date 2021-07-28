@@ -1,0 +1,3 @@
+<launch>
+	<node name="test_output" pkg="rosmon_core" type="printer.py" />
+</launch>

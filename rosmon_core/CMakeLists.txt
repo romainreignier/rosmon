@@ -136,6 +136,7 @@ if(CATKIN_ENABLE_TESTING)
 	# Integration tests
 	find_package(rostest REQUIRED)
 	add_rostest(test/basic.test DEPENDENCIES rosmon)
+	add_rostest(test/output/output.test DEPENDENCIES rosmon)
 
 	# XML parsing test suite
 	find_package(catch_ros)
@@ -157,6 +158,22 @@ if(CATKIN_ENABLE_TESTING)
 			test/xml/test_memory.cpp
 		)
 		target_link_libraries(test_xml_loading
+			rosmon_launch_config
+			${catch_ros_LIBRARIES}
+		)
+
+		catch_add_test(test_output
+			test/output/test_output.cpp
+			src/monitor/node_monitor.cpp
+			src/monitor/monitor.cpp
+			src/monitor/linux_process_info.cpp
+			src/fd_watcher.cpp
+		)
+		target_link_libraries(test_output
+			${catkin_LIBRARIES}
+			${TinyXML_LIBRARIES}
+			${Boost_LIBRARIES}
+			util
 			rosmon_launch_config
 			${catch_ros_LIBRARIES}
 		)
