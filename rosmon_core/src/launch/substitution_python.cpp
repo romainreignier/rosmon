@@ -111,9 +111,13 @@ std::string evaluatePython(const std::string& input, ParseContext& context)
 			return substitutions::dirname(context);
 		});
 		local["env"] = make_handler(substitutions::env);
-		local["optenv"] = make_handler2(substitutions::optenv);
+		local["optenvcpp"] = make_handler2(substitutions::optenv);
 
 		local["find"] = make_handler(substitutions::find_stupid);
+
+		// Add a Python function with a default argument to always call the C++ function with two arguments
+		py::exec("def optenv(env_var, default_value=''):\n"
+				 "    return optenvcpp(env_var, default_value)", local);
 	}
 
 	// Import math

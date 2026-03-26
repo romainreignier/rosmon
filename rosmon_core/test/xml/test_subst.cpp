@@ -302,7 +302,20 @@ TEST_CASE("eval", "[subst]")
 		CHECK(value == 2*20);
 	}
 
-	SECTION("python errors")
+	SECTION("optenv with a single argument")
+	{
+		LaunchConfig config;
+		config.parseString(R"EOF(
+			<launch>
+				<param name="test" value="$(eval 'test' + optenv('PATH'))"/>
+			</launch>
+		)EOF");
+		config.evaluateParameters();
+		auto value = getTypedParam<std::string>(config.parameters(), "/test");
+		CHECK(value == std::string("test") + getenv("PATH"));
+	}
+
+    SECTION("python errors")
 	{
 		using Catch::Matchers::Contains;
 
